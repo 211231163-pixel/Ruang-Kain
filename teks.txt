@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUANGKAIN — Pakai Nyaman, Pilih Bermakna</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Caveat (editorial accent), and Fraunces for warm editorial balance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#F6ECE2",
+            sand: "#EFE2D3",
+            sandDark: "#E3D0BC",
+            terracotta: "#B55D3D",
+            terracottaDark: "#96472B",
+            espresso: "#4A281A",
+            navy: "#182233",
+            sage: "#637364"
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            script: ['"Caveat"', "cursive"],
+            serifEditorial: ['"Fraunces"', "Georgia", "serif"]
+          },
+          boxShadow: {
+            soft: "0 14px 36px -12px rgba(74, 40, 26, 0.10)",
+            card: "0 18px 42px -16px rgba(24, 34, 51, 0.12)"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle organic paper grain & smooth editorial transitions */
+    body {
+      background-color: #F6ECE2;
+      color: #182233;
+      overflow-x: hidden;
+    }
+
+    .editorial-grid-bg {
+      background-image: radial-gradient(rgba(181, 93, 61, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .hand-underline {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hand-underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(181, 93, 61, 0.25);
+      transform: rotate(-1.2deg);
+      z-index: -1;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6ECE2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6BFA9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B55D3D;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- =====================================================================
+       1. RESPONSIVE NAVBAR
+       ===================================================================== -->
+  <header id="top" class="sticky top-0 z-40 backdrop-blur-md bg-cream/90 border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3 gap-3">
+        <!-- Brand Logo (Woven Thread SVG + Wordmark + Tagline) -->
+        <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-sand border border-terracotta/25 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">
+            <!-- Woven Cross-Thread SVG Emblem -->
+            <svg viewBox="0 0 64 64" class="w-7 h-7 text-terracotta" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10 L32 20 L42 10 C45.5 6.5 51 8.5 51 13.5 C51 16 50 18 48 20 L38 30" />
+              <path d="M10 22 L20 32 L10 42 C6.5 45.5 8.5 51 13.5 51 C16 51 18 50 20 48 L30 38" />
+              <path d="M54 42 L44 32 L54 22 C57.5 18.5 55.5 13 50.5 13 C48 13 46 14 44 16 L34 26" />
+              <path d="M42 54 L32 44 L22 54 C18.5 57.5 13 55.5 13 50.5 C13 48 14 46 16 44 L26 34" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold tracking-[0.14em] text-navy text-base sm:text-lg">RUANGKAIN</div>
+            <div class="font-script text-espresso text-sm sm:text-base -mt-0.5">Pakai Nyaman, Pilih Bermakna</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-navy/85" aria-label="Navigasi Utama">
+          <a href="#beranda" class="hover:text-terracotta transition-colors py-2">Beranda</a>
+          <a href="#filosofi" class="hover:text-terracotta transition-colors py-2">Filosofi &amp; Makna</a>
+          <a href="#koleksi" class="hover:text-terracotta transition-colors py-2">Koleksi &amp; Mix-Match</a>
+          <a href="#panduan" class="hover:text-terracotta transition-colors py-2">Panduan Ukuran &amp; Perawatan</a>
+          <a href="#komunitas" class="hover:text-terracotta transition-colors py-2">Komunitas</a>
+        </nav>
+
+        <!-- Right Actions: Cart + Shop Now CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="open-cart-btn"
+            type="button"
+            aria-label="Buka Keranjang Belanja"
+            class="relative inline-flex items-center justify-center p-2.5 sm:px-3.5 sm:py-2.5 rounded-full bg-sand hover:bg-sandDark text-navy border border-espresso/15 transition-all cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline ml-2 text-xs font-bold tracking-wide">Keranjang</span>
+            <span
+              id="cart-count-badge"
+              class="ml-1.5 sm:ml-2 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-extrabold bg-terracotta text-white transition-transform"
+            >0</span>
+          </button>
+
+          <a
+            href="#koleksi"
+            class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-bold shadow-sm transition-all"
+          >
+            <span>Shop Now</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Buka Menu Navigasi"
+            aria-expanded="false"
+            class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl bg-sand text-navy border border-espresso/15 hover:bg-sandDark cursor-pointer"
+          >
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="lg:hidden hidden pb-4 pt-1 border-t border-espresso/10">
+        <div class="flex flex-col space-y-1 pt-2">
+          <a href="#beranda" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold text-navy hover:bg-sand">Beranda</a>
+          <a href="#filosofi" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold text-navy hover:bg-sand">Filosofi &amp; Makna</a>
+          <a href="#koleksi" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold text-navy hover:bg-sand">Koleksi &amp; Mix-Match</a>
+          <a href="#panduan" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold text-navy hover:bg-sand">Panduan Ukuran &amp; Perawatan</a>
+          <a href="#komunitas" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold text-navy hover:bg-sand">Komunitas</a>
+          <a href="#koleksi" class="mobile-nav-link mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-terracotta text-white text-sm font-bold">
+            Shop Now →
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION
+       ===================================================================== -->
+  <section id="beranda" class="editorial-grid-bg relative pt-8 pb-14 sm:pt-12 lg:pt-16 lg:pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sand border border-terracotta/25 text-espresso text-xs sm:text-sm font-semibold shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            <span>Pakai Nyaman, Pilih Bermakna</span>
+            <span class="text-terracotta font-script text-lg leading-none">• Simple style, big meaning</span>
+          </div>
+
+          <h1 class="font-script text-espresso text-5xl sm:text-6xl lg:text-[4.4rem] font-bold leading-[1.02] tracking-tight">
+            Simple Look, <br class="hidden sm:inline" />
+            <span class="hand-underline text-terracotta">Big Meaning</span>
+          </h1>
+
+          <p class="font-serifEditorial text-navy text-lg sm:text-xl leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Pakaian bukan sekadar gaya, tapi juga pilihan untuk menjadi diri versi terbaik.
+          </p>
+
+          <p class="text-navy/75 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Dirancang untuk ritme harian Gen Z usia 18–27 tahun—dari kelas pagi, sesi diskusi di kafe, sampai <span class="italic">hangout</span> sore. Pilih pakaian yang nyaman dan bermakna untuk setiap langkahmu!
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1">
+            <a
+              href="#koleksi"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm sm:text-base shadow-soft transition-all hover:-translate-y-0.5"
+            >
+              <span>Shop Now</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#filosofi"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-sand hover:bg-sandDark text-navy border border-espresso/20 font-bold text-sm sm:text-base transition-all"
+            >
+              <span>Jelajahi Makna</span>
+            </a>
+          </div>
+
+          <!-- 4 Signature Feature Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-4 text-left">
+            <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-white/80 border border-espresso/10 shadow-2xs">
+              <div class="w-9 h-9 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 4h11l3 5-3 2.5V20h-11v-8.5L3.5 9l3-5z" />
+                </svg>
+              </div>
+              <span class="text-xs font-bold text-navy leading-snug">Nyaman Dipakai</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-white/80 border border-espresso/10 shadow-2xs">
+              <div class="w-9 h-9 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 7-8 11-8-11 8-7z" />
+                </svg>
+              </div>
+              <span class="text-xs font-bold text-navy leading-snug">Kualitas Terbaik</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-white/80 border border-espresso/10 shadow-2xs">
+              <div class="w-9 h-9 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 19c7 0 13-5 14-14-9 1-14 7-14 14zM5 19l6-6" />
+                </svg>
+              </div>
+              <span class="text-xs font-bold text-navy leading-snug">Ramah Lingkungan</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-white/80 border border-espresso/10 shadow-2xs">
+              <div class="w-9 h-9 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+              <span class="text-xs font-bold text-navy leading-snug">Desain Timeless</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Editorial Visual Composition (Rack, Casual Tees, Canvas Tote & Swatches) -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-[2rem] bg-sand/90 border border-espresso/15 p-4 sm:p-6 shadow-card">
+            <!-- Top Editorial Tag -->
+            <div class="flex items-center justify-between mb-4 px-1">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-espresso">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+                Editorial Lookbook • @ruangkain
+              </span>
+              <span class="font-script text-xl text-espresso">Warm • Calm • Intentional</span>
+            </div>
+
+            <!-- Main Editorial Photo Grid -->
+            <div class="grid grid-cols-12 gap-3 sm:gap-4 items-stretch">
+              <!-- Large Rack & Casual Tees Photo -->
+              <div class="col-span-7 relative rounded-2xl overflow-hidden bg-cream aspect-[3/4] shadow-sm group">
+                <img
+                  src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80"
+                  alt="Rak kayu dengan koleksi kaus kasual warna netral dan hangat dari RUANGKAIN"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/EFE2D3/4A281A?text=RUANGKAIN+Rack';"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute bottom-3 left-3 right-3 bg-cream/95 backdrop-blur-xs rounded-xl p-2.5 border border-espresso/10">
+                  <p class="text-[11px] font-bold text-navy">Rak Kasual Harian</p>
+                  <p class="text-[10px] text-espresso/80">Cream • Terracotta • Sand • Navy</p>
+                </div>
+              </div>
+
+              <!-- Right Column: Gen Z Styling + Canvas Tote -->
+              <div class="col-span-5 flex flex-col gap-3 sm:gap-4">
+                <div class="relative rounded-2xl overflow-hidden bg-cream flex-1 min-h-[165px] shadow-sm group">
+                  <img
+                    src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+                    alt="Gaya kasual anak muda Gen Z memakai outfit simpel dan nyaman"
+                    onerror="this.onerror=null;this.src='https://placehold.co/500x600/EFE2D3/4A281A?text=Gen+Z+Style';"
+                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-navy/85 text-white text-[10px] font-bold">
+                    Gen Z 18–27y
+                  </span>
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden bg-cream flex-1 min-h-[165px] shadow-sm group">
+                  <img
+                    src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
+                    alt="Tote bag kanvas kasual untuk kuliah dan aktivitas sehari-hari"
+                    onerror="this.onerror=null;this.src='https://placehold.co/500x600/EFE2D3/4A281A?text=Canvas+Tote';"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-terracotta text-white text-[10px] font-bold shadow-xs">
+                    Everyday Tote
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Color Swatch Bar -->
+            <div class="mt-4 pt-3.5 border-t border-espresso/10 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-espresso">Palet Warna Signature:</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-filter-color="Cream" class="hero-swatch flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream border border-espresso/20 text-[11px] font-semibold text-navy hover:border-terracotta cursor-pointer" title="Filter koleksi warna Cream">
+                  <span class="w-3 h-3 rounded-full bg-[#F5EFE6] border border-espresso/30"></span> Cream
+                </button>
+                <button type="button" data-filter-color="Terracotta" class="hero-swatch flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream border border-espresso/20 text-[11px] font-semibold text-navy hover:border-terracotta cursor-pointer" title="Filter koleksi warna Terracotta">
+                  <span class="w-3 h-3 rounded-full bg-[#B55D3D]"></span> Terracotta
+                </button>
+                <button type="button" data-filter-color="Warm Sand" class="hero-swatch flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream border border-espresso/20 text-[11px] font-semibold text-navy hover:border-terracotta cursor-pointer" title="Filter koleksi warna Sand">
+                  <span class="w-3 h-3 rounded-full bg-[#D8C3A5]"></span> Sand
+                </button>
+                <button type="button" data-filter-color="Midnight Navy" class="hero-swatch flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream border border-espresso/20 text-[11px] font-semibold text-navy hover:border-terracotta cursor-pointer" title="Filter koleksi warna Navy">
+                  <span class="w-3 h-3 rounded-full bg-[#182233]"></span> Navy
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. PHILOSOPHY, LOGO MEANING & 3 BRAND CHARACTERS
+       ===================================================================== -->
+  <section id="filosofi" class="py-16 sm:py-20 bg-sand/70 border-y border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-cream text-terracotta text-xs font-extrabold uppercase tracking-widest border border-terracotta/20 mb-3">
+          Filosofi &amp; Makna Brand
+        </span>
+        <h2 class="font-serifEditorial text-navy text-3xl sm:text-4xl font-semibold">
+          Dari <span class="text-terracotta">“Ruang”</span> dan <span class="text-terracotta">“Kain”</span> Menjadi Cerita Diri
+        </h2>
+        <p class="mt-3 text-navy/75 text-sm sm:text-base leading-relaxed">
+          Nama <strong>RUANGKAIN</strong> menyatukan <em>“Ruang”</em> sebagai tempat berekspresi secara bebas dan <em>“Kain”</em> sebagai medium utama yang menyentuh keseharianmu—dirangkai lewat pola garis silang anyaman benang yang melambangkan proses, detail, dan keterhubungan.
+        </p>
+      </div>
+
+      <!-- Interactive Character Tabs: Expressive, Practical, Thoughtful -->
+      <div class="bg-cream rounded-3xl border border-espresso/15 p-5 sm:p-8 shadow-soft mb-10">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-espresso/10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-terracotta">3 Karakter Utama RUANGKAIN</p>
+            <h3 class="font-serifEditorial text-navy text-2xl font-semibold mt-0.5">Klik karakter untuk melihat maknanya</h3>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Karakter Utama RUANGKAIN">
+            <button
+              type="button"
+              data-char="expressive"
+              role="tab"
+              aria-selected="true"
+              class="char-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-terracotta text-white shadow-xs transition-all cursor-pointer"
+            >
+              1. Expressive
+            </button>
+            <button
+              type="button"
+              data-char="practical"
+              role="tab"
+              aria-selected="false"
+              class="char-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-sand text-navy hover:bg-sandDark border border-espresso/15 transition-all cursor-pointer"
+            >
+              2. Practical
+            </button>
+            <button
+              type="button"
+              data-char="thoughtful"
+              role="tab"
+              aria-selected="false"
+              class="char-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-sand text-navy hover:bg-sandDark border border-espresso/15 transition-all cursor-pointer"
+            >
+              3. Thoughtful
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Character Content Display -->
+        <div id="char-detail-panel" class="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-terracotta">
+              <span id="char-badge">KARAKTER UTAMA • EXPRESSIVE</span>
+            </div>
+            <h4 id="char-title" class="font-serifEditorial text-navy text-2xl sm:text-3xl font-semibold">
+              Expressive — Ruang Jujur untuk Menunjukkan Gaya &amp; Kepribadian
+            </h4>
+            <p id="char-desc" class="text-navy/80 text-sm sm:text-base leading-relaxed">
+              Pakaian menjadi kanvas personal tanpa perlu berlebihan. Lewat potongan simpel dan palet warna hangat seperti Cream, Terracotta, Sand, serta Navy, kamu bisa mengekspresikan mood dan karakter pribadimu secara natural setiap hari.
+            </p>
+            <div id="char-example" class="p-4 rounded-2xl bg-sand/90 border border-terracotta/20 text-xs sm:text-sm text-espresso">
+              <strong>Contoh di keseharian:</strong> Memadukan Terracotta Signature Tee dengan celana sand longgar untuk presentasi santai atau nongkrong sore tanpa terasa kaku.
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-sand rounded-2xl p-5 border border-espresso/10 flex flex-col justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-cream border border-terracotta/25 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 64 64" class="w-7 h-7 text-terracotta" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10 L32 20 L42 10 C45.5 6.5 51 8.5 51 13.5 C51 16 50 18 48 20 L38 30" />
+                  <path d="M10 22 L20 32 L10 42 C6.5 45.5 8.5 51 13.5 51 C16 51 18 50 20 48 L30 38" />
+                  <path d="M54 42 L44 32 L54 22 C57.5 18.5 55.5 13 50.5 13 C48 13 46 14 44 16 L34 26" />
+                  <path d="M42 54 L32 44 L22 54 C18.5 57.5 13 55.5 13 50.5 C13 48 14 46 16 44 L26 34" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-espresso uppercase tracking-wider">Makna Simbol Anyaman</p>
+                <p class="text-sm font-bold text-navy">Garis Silang Benang &amp; Keterhubungan</p>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
+              Setiap helai benang yang saling menganyam merepresentasikan proses pembuatan yang teliti, detail jahitan, serta hubungan hangat antara kain yang nyaman dan identitas pemakainya.
+            </p>
+            <div class="flex items-center justify-between text-xs font-bold text-espresso pt-2 border-t border-espresso/10">
+              <span>Terracotta: Hangat &amp; Dekat</span>
+              <span>Navy: Stabil &amp; Modern</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Summary Pillar Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-cream rounded-3xl p-6 border border-espresso/10 shadow-2xs hover:border-terracotta/40 transition-colors">
+          <div class="w-11 h-11 rounded-2xl bg-terracotta text-white font-extrabold flex items-center justify-center mb-4">01</div>
+          <h3 class="font-bold text-navy text-lg mb-2">Expressive</h3>
+          <p class="text-sm text-navy/75 leading-relaxed">
+            Menjadi medium ekspresi diri yang autentik—sederhana di permukaan, namun kaya makna untuk tiap langkahmu.
+          </p>
+        </div>
+
+        <div class="bg-cream rounded-3xl p-6 border border-espresso/10 shadow-2xs hover:border-terracotta/40 transition-colors">
+          <div class="w-11 h-11 rounded-2xl bg-navy text-white font-extrabold flex items-center justify-center mb-4">02</div>
+          <h3 class="font-bold text-navy text-lg mb-2">Practical</h3>
+          <p class="text-sm text-navy/75 leading-relaxed">
+            Siluet kasual yang mudah di-<span class="italic">mix-and-match</span> untuk kuliah, kerja kreatif, perjalanan singkat, hingga <span class="italic">hangout</span>.
+          </p>
+        </div>
+
+        <div class="bg-cream rounded-3xl p-6 border border-espresso/10 shadow-2xs hover:border-terracotta/40 transition-colors">
+          <div class="w-11 h-11 rounded-2xl bg-espresso text-white font-extrabold flex items-center justify-center mb-4">03</div>
+          <h3 class="font-bold text-navy text-lg mb-2">Thoughtful</h3>
+          <p class="text-sm text-navy/75 leading-relaxed">
+            Mengajak konsumen memilih dengan sadar—mempertimbangkan kenyamanan bahan, fungsi nyata, dan keawetan ketimbang tren sesaat.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. CATALOGUE COLLECTION & INTERACTIVE MIX-AND-MATCH STUDIO
+       ===================================================================== -->
+  <section id="koleksi" class="py-16 sm:py-20 editorial-grid-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Collection Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-sand text-terracotta text-xs font-extrabold uppercase tracking-widest border border-terracotta/20 mb-2">
+            Koleksi Kasual RUANGKAIN
+          </span>
+          <h2 class="font-serifEditorial text-navy text-3xl sm:text-4xl font-semibold">
+            Pilihan Simpel, Nyaman Dipakai Sehari-hari
+          </h2>
+        </div>
+        <p class="text-sm text-navy/75 max-w-md">
+          Pilih ukuran (S, M, L, XL), cek detail bahan &amp; ukuran, lalu tambahkan ke keranjang belanjamu.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs + Active Color Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <div class="flex flex-wrap gap-2" id="category-filter-bar" role="group" aria-label="Filter Kategori Produk">
+          <button type="button" data-category="Semua" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white transition-all cursor-pointer">
+            Semua
+          </button>
+          <button type="button" data-category="Kaus Kasual" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-sand hover:bg-sandDark text-navy border border-espresso/15 transition-all cursor-pointer">
+            Kaus Kasual
+          </button>
+          <button type="button" data-category="Tote & Aksesoris" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-sand hover:bg-sandDark text-navy border border-espresso/15 transition-all cursor-pointer">
+            Tote &amp; Aksesoris
+          </button>
+          <button type="button" data-category="Mix & Match" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-sand hover:bg-sandDark text-navy border border-espresso/15 transition-all cursor-pointer">
+            Mix &amp; Match
+          </button>
+        </div>
+
+        <button
+          id="reset-filters-btn"
+          type="button"
+          class="hidden text-xs font-bold text-terracotta hover:underline cursor-pointer"
+        >
+          Reset filter warna ×
+        </button>
+      </div>
+
+      <!-- Products Grid (Populated via JS) -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16"></div>
+
+      <!-- ===================================================================
+           INTERACTIVE MIX-AND-MATCH INSPOS STUDIO (KULIAH & HANGOUT)
+           =================================================================== -->
+      <div class="bg-sand rounded-[2rem] border border-espresso/15 p-6 sm:p-8 lg:p-10 shadow-card">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-espresso/10 mb-8">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream text-espresso text-xs font-bold border border-espresso/15 mb-2">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              Mix &amp; Match Inspo Studio
+            </span>
+            <h3 class="font-serifEditorial text-navy text-2xl sm:text-3xl font-semibold">
+              Padu Padan Praktis untuk Kuliah &amp; Hangout
+            </h3>
+            <p class="text-sm text-navy/75 mt-1">
+              Sesuaikan atasan, bawahan/tote, dan suasana aktivitas untuk melihat alasan gaya serta langsung tambahkan set ke keranjang.
+            </p>
+          </div>
+
+          <!-- Occasion Preset Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="preset-kuliah" class="px-4 py-2.5 rounded-full bg-cream hover:bg-white text-navy border border-espresso/20 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+              📚 Preset Kuliah
+            </button>
+            <button type="button" id="preset-hangout" class="px-4 py-2.5 rounded-full bg-cream hover:bg-white text-navy border border-espresso/20 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+              ☕ Preset Hangout
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Controls -->
+          <div class="lg:col-span-6 space-y-5">
+            <!-- Occasion Selector -->
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-espresso mb-2">1. Pilih Suasana Aktivitas</label>
+              <div class="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  data-occasion="Kuliah & Kelas Pagi"
+                  class="mm-occasion-btn p-3.5 rounded-2xl bg-terracotta text-white text-left transition-all cursor-pointer"
+                >
+                  <div class="text-xs opacity-85 font-semibold">Kampus / Studio</div>
+                  <div class="text-sm font-bold">Kuliah &amp; Kelas Pagi</div>
+                </button>
+                <button
+                  type="button"
+                  data-occasion="Hangout & Kafe Sore"
+                  class="mm-occasion-btn p-3.5 rounded-2xl bg-cream text-navy border border-espresso/15 hover:border-terracotta text-left transition-all cursor-pointer"
+                >
+                  <div class="text-xs text-espresso/80 font-semibold">Santai / Akhir Pekan</div>
+                  <div class="text-sm font-bold">Hangout &amp; Kafe Sore</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Top Selector -->
+            <div>
+              <label for="mm-top-select" class="block text-xs font-extrabold uppercase tracking-wider text-espresso mb-2">
+                2. Pilih Atasan RUANGKAIN
+              </label>
+              <select
+                id="mm-top-select"
+                class="w-full rounded-2xl bg-cream border border-espresso/20 px-4 py-3 text-sm font-semibold text-navy focus:outline-none focus:border-terracotta"
+              >
+                <option value="Essential Tee Cream">Essential Tee Cream (Katun Combed 24s — Clean &amp; Serbaguna)</option>
+                <option value="Terracotta Signature Tee">Terracotta Signature Tee (Katun Combed 24s — Hangat &amp; Berkarakter)</option>
+                <option value="Warm Sand Oversized Tee">Warm Sand Oversized Tee (Relaxed Cut — Nyaman &amp; Effortless)</option>
+                <option value="Midnight Navy Tee">Midnight Navy Tee (Heavyweight Cotton — Tegas &amp; Modern)</option>
+              </select>
+            </div>
+
+            <!-- Bottom & Tote Selector -->
+            <div>
+              <label for="mm-bottom-select" class="block text-xs font-extrabold uppercase tracking-wider text-espresso mb-2">
+                3. Pilih Bawahan / Pelengkap &amp; Tote
+              </label>
+              <select
+                id="mm-bottom-select"
+                class="w-full rounded-2xl bg-cream border border-espresso/20 px-4 py-3 text-sm font-semibold text-navy focus:outline-none focus:border-terracotta"
+              >
+                <option value="Relaxed Chino Sand + Everyday Canvas Tote">Relaxed Chino Sand + Everyday Canvas Tote</option>
+                <option value="Wide Linen Trousers Cream + Everyday Canvas Tote">Wide Linen Trousers Cream + Everyday Canvas Tote</option>
+                <option value="Straight Denim Navy + Everyday Canvas Tote">Straight Denim Navy + Everyday Canvas Tote</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Right Look Preview & Style Reason -->
+          <div class="lg:col-span-6 bg-cream rounded-3xl p-5 sm:p-6 border border-espresso/15 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="mm-occasion-badge" class="px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-extrabold">
+                Kuliah &amp; Kelas Pagi
+              </span>
+              <span class="font-script text-xl text-espresso">Simple Look, Big Meaning</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-center">
+              <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand">
+                <img
+                  id="mm-preview-img"
+                  src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80"
+                  alt="Preview padu padan outfit RUANGKAIN"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x450/EFE2D3/4A281A?text=Mix+%26+Match';"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="space-y-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-espresso">Kombinasi Terpilih:</p>
+                <p id="mm-combo-title" class="text-base font-extrabold text-navy leading-snug">
+                  Essential Tee Cream + Relaxed Chino Sand &amp; Everyday Canvas Tote
+                </p>
+                <p id="mm-combo-price" class="text-sm font-bold text-terracotta">
+                  Estimasi Bundle: Rp 224.000
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sand/80 border border-espresso/10">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-espresso mb-1">Alasan Gaya (Thoughtful Styling Note)</p>
+              <p id="mm-style-reason" class="text-xs sm:text-sm text-navy/85 leading-relaxed">
+                Warna cream yang bersih memberi kesan rapi dan fokus saat di kelas, dipadukan chino sand yang luwes untuk duduk lama serta tote bag kanvas yang muat laptop, tumbler, dan catatan harian.
+              </p>
+            </div>
+
+            <button
+              id="add-mixmatch-to-cart"
+              type="button"
+              class="w-full py-3.5 px-5 rounded-full bg-navy hover:bg-espresso text-white font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>+ Tambah Look Ini ke Keranjang</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. MATERIAL, SIZE CHART & CARE GUIDE
+       ===================================================================== -->
+  <section id="panduan" class="py-16 sm:py-20 bg-sand/70 border-y border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-cream text-terracotta text-xs font-extrabold uppercase tracking-widest border border-terracotta/20 mb-3">
+          Informasi Bahan, Ukuran &amp; Perawatan
+        </span>
+        <h2 class="font-serifEditorial text-navy text-3xl sm:text-4xl font-semibold">
+          Dirawat dengan Benar, Awet Ditemani Waktu
+        </h2>
+        <p class="mt-3 text-navy/75 text-sm sm:text-base">
+          Transparansi bahan, ukuran yang jelas, dan cara merawat pakaian adalah bagian dari pilihan bijak agar tiap potong busana bertahan lebih lama di lemarimu.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Fabric & Care Tips -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-cream rounded-3xl p-6 border border-espresso/15 shadow-2xs">
+            <h3 class="font-bold text-navy text-lg mb-2 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+              Karakter Bahan Pilihan
+            </h3>
+            <ul class="space-y-2.5 text-sm text-navy/80 leading-relaxed">
+              <li><strong>100% Cotton Combed 24s &amp; 20s:</strong> Lembut di kulit, <span class="italic">breathable</span> untuk cuaca tropis, dan tidak mudah gerah saat beraktivitas padat.</li>
+              <li><strong>Canvas Tebal &amp; Twill Nyaman:</strong> Kokoh menopang beban harian namun tetap lentur dan nyaman disentuh.</li>
+              <li><strong>Jahitan Rapi &amp; Bordir Anyaman:</strong> Dirancang agar tidak cepat melar di bagian kerah maupun tepi lengan.</li>
+            </ul>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-6 border border-espresso/15 shadow-2xs">
+            <h3 class="font-bold text-navy text-lg mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-navy"></span>
+              Tips Merawat Pakaian Agar Awet
+            </h3>
+            <ol class="space-y-2.5 text-sm text-navy/80 list-decimal list-inside leading-relaxed">
+              <li>Balik pakaian ke sisi dalam sebelum mencuci agar warna dan detail bordir tetap terjaga.</li>
+              <li>Gunakan air bersuhu normal/dingin dan deterjen lembut; hindari pemutih keras.</li>
+              <li>Keringkan dengan cara diangin-anginkan atau jemur di tempat teduh agar warna cream, terracotta, dan navy tidak cepat pudar.</li>
+              <li>Setrika dengan suhu sedang dan lipat rapi di lemari yang kering.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Clear Size Guide Table -->
+        <div class="lg:col-span-7 bg-cream rounded-3xl p-6 sm:p-8 border border-espresso/15 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-serifEditorial text-navy text-2xl font-semibold">Panduan Ukuran Kaus Kasual (cm)</h3>
+                <p class="text-xs sm:text-sm text-navy/70">Toleransi ukuran ±1–1,5 cm. Pilih <span class="font-semibold">Regular</span> untuk pas di badan atau naik 1 size untuk gaya <span class="italic">relaxed</span>.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-sand text-espresso text-xs font-bold border border-espresso/15">
+                Unisex Fit
+              </span>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-espresso/15">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-sand text-navy font-extrabold text-xs uppercase tracking-wider">
+                    <th class="py-3.5 px-4 border-b border-espresso/15">Ukuran</th>
+                    <th class="py-3.5 px-4 border-b border-espresso/15">Lebar Dada</th>
+                    <th class="py-3.5 px-4 border-b border-espresso/15">Panjang Baju</th>
+                    <th class="py-3.5 px-4 border-b border-espresso/15">Panjang Lengan</th>
+                    <th class="py-3.5 px-4 border-b border-espresso/15">Rekomendasi Tinggi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-espresso/10 text-navy/85">
+                  <tr class="hover:bg-sand/50">
+                    <td class="py-3 px-4 font-bold text-navy">S</td>
+                    <td class="py-3 px-4">50 cm</td>
+                    <td class="py-3 px-4">67 cm</td>
+                    <td class="py-3 px-4">21 cm</td>
+                    <td class="py-3 px-4">150 – 160 cm</td>
+                  </tr>
+                  <tr class="hover:bg-sand/50">
+                    <td class="py-3 px-4 font-bold text-navy">M</td>
+                    <td class="py-3 px-4">53 cm</td>
+                    <td class="py-3 px-4">70 cm</td>
+                    <td class="py-3 px-4">22 cm</td>
+                    <td class="py-3 px-4">160 – 168 cm</td>
+                  </tr>
+                  <tr class="hover:bg-sand/50">
+                    <td class="py-3 px-4 font-bold text-navy">L</td>
+                    <td class="py-3 px-4">56 cm</td>
+                    <td class="py-3 px-4">73 cm</td>
+                    <td class="py-3 px-4">23 cm</td>
+                    <td class="py-3 px-4">168 – 176 cm</td>
+                  </tr>
+                  <tr class="hover:bg-sand/50">
+                    <td class="py-3 px-4 font-bold text-navy">XL</td>
+                    <td class="py-3 px-4">59 cm</td>
+                    <td class="py-3 px-4">76 cm</td>
+                    <td class="py-3 px-4">24 cm</td>
+                    <td class="py-3 px-4">175 – 185 cm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-6 p-4 rounded-2xl bg-sand border border-terracotta/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-espresso">
+              <strong>Everyday Canvas Tote:</strong> 38 cm (lebar) × 42 cm (tinggi) × 10 cm (gusset) — muat laptop 14 inci, buku catatan, dan botol minum.
+            </p>
+            <a href="#koleksi" class="text-xs font-extrabold text-terracotta hover:underline shrink-0">
+              Cek Produk →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. GEN Z COMMUNITY STORIES & CTA BANNER
+       ===================================================================== -->
+  <section id="komunitas" class="py-16 sm:py-20 editorial-grid-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-sand text-terracotta text-xs font-extrabold uppercase tracking-widest border border-terracotta/20 mb-3">
+          Cerita Komunitas • 18–27 Tahun
+        </span>
+        <h2 class="font-serifEditorial text-navy text-3xl sm:text-4xl font-semibold">
+          Dipakai di Berbagai Langkah Keseharian
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-navy/75">
+          Bagaimana Gen Z memaknai gaya simpel yang tetap terasa personal dan nyaman sepanjang hari.
+        </p>
+      </div>
+
+      <!-- Testimonials Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+        <!-- Story 1 -->
+        <article class="bg-sand rounded-3xl p-6 border border-espresso/15 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+                alt="Nadia, 21 tahun, mahasiswi desain"
+                onerror="this.onerror=null;this.src='https://placehold.co/120x120/EFE2D3/4A281A?text=Nadia';"
+                class="w-12 h-12 rounded-full object-cover border border-terracotta/30"
+              />
+              <div>
+                <h3 class="font-bold text-navy text-sm">Nadia, 21 th</h3>
+                <p class="text-xs text-espresso">Mahasiswi • Bandung</p>
+              </div>
+            </div>
+            <p class="text-sm text-navy/85 leading-relaxed">
+              “Essential Tee Cream sama Everyday Tote-nya beneran jadi penyelamat pagi kuliah. Bahannya adem, nggak gampang lecek, dan warna netralnya gampang banget dipaduin sama celana apa aja.”
+            </p>
+          </div>
+          <p class="mt-4 pt-3 border-t border-espresso/10 text-xs font-bold text-terracotta">
+            Memakai: Essential Tee Cream + Everyday Canvas Tote
+          </p>
+        </article>
+
+        <!-- Story 2 -->
+        <article class="bg-sand rounded-3xl p-6 border border-espresso/15 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <img
+                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"
+                alt="Raka, 24 tahun, junior creative"
+                onerror="this.onerror=null;this.src='https://placehold.co/120x120/EFE2D3/4A281A?text=Raka';"
+                class="w-12 h-12 rounded-full object-cover border border-terracotta/30"
+              />
+              <div>
+                <h3 class="font-bold text-navy text-sm">Raka, 24 th</h3>
+                <p class="text-xs text-espresso">Creative Designer • Jakarta</p>
+              </div>
+            </div>
+            <p class="text-sm text-navy/85 leading-relaxed">
+              “Suka banget sama filosofi anyaman benang RUANGKAIN. Warna terracotta-nya hangat tapi tetap clean, pas buat ke kantor kreatif lalu lanjut ngopi bareng teman tanpa perlu ganti baju.”
+            </p>
+          </div>
+          <p class="mt-4 pt-3 border-t border-espresso/10 text-xs font-bold text-terracotta">
+            Memakai: Terracotta Signature Tee
+          </p>
+        </article>
+
+        <!-- Story 3 -->
+        <article class="bg-sand rounded-3xl p-6 border border-espresso/15 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <img
+                src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80"
+                alt="Salsa, 26 tahun, content writer"
+                onerror="this.onerror=null;this.src='https://placehold.co/120x120/EFE2D3/4A281A?text=Salsa';"
+                class="w-12 h-12 rounded-full object-cover border border-terracotta/30"
+              />
+              <div>
+                <h3 class="font-bold text-navy text-sm">Salsa, 26 th</h3>
+                <p class="text-xs text-espresso">Content Writer • Yogyakarta</p>
+              </div>
+            </div>
+            <p class="text-sm text-navy/85 leading-relaxed">
+              “Lebih kerasa <span class="italic">mindful</span> waktu milih baju yang memang kepakai terus. Potongan oversized sand dan navy-nya bikin gerak bebas, nyaman, dan nggak terasa berlebihan.”
+            </p>
+          </div>
+          <p class="mt-4 pt-3 border-t border-espresso/10 text-xs font-bold text-terracotta">
+            Memakai: Warm Sand Oversized Tee &amp; Midnight Navy Tee
+          </p>
+        </article>
+      </div>
+
+      <!-- Call-to-Action Banner: "Yuk, jadi bagian dari RuangKain!" -->
+      <div class="relative overflow-hidden rounded-[2rem] bg-terracotta text-white p-7 sm:p-10 lg:p-12 shadow-card">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-cream text-xs font-bold tracking-wide">
+              Pakai Nyaman, Pilih Bermakna
+            </span>
+            <h2 class="font-script text-4xl sm:text-5xl font-bold leading-tight">
+              Yuk, jadi bagian dari RuangKain!
+            </h2>
+            <p class="text-cream/95 text-sm sm:text-base leading-relaxed">
+              Temukan pakaian kasual simpel dengan makna yang dekat di keseharianmu, atau sapa kami untuk inspirasi padu padan terbaru di <strong>@ruangkain</strong>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href="#koleksi"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-cream hover:bg-white text-espresso font-extrabold text-sm shadow-sm transition-all"
+            >
+              <span>Belanja Sekarang</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-navy/30 hover:bg-navy/45 text-white border border-white/25 font-bold text-sm transition-all"
+            >
+              <span>Follow @ruangkain</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. FOOTER
+       ===================================================================== -->
+  <footer class="bg-navy text-cream pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+
+        <!-- Brand Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-sand text-terracotta flex items-center justify-center">
+              <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10 L32 20 L42 10 C45.5 6.5 51 8.5 51 13.5 C51 16 50 18 48 20 L38 30" />
+                <path d="M10 22 L20 32 L10 42 C6.5 45.5 8.5 51 13.5 51 C16 51 18 50 20 48 L30 38" />
+                <path d="M54 42 L44 32 L54 22 C57.5 18.5 55.5 13 50.5 13 C48 13 46 14 44 16 L34 26" />
+                <path d="M42 54 L32 44 L22 54 C18.5 57.5 13 55.5 13 50.5 C13 48 14 46 16 44 L26 34" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-extrabold tracking-[0.14em] text-white text-lg">RUANGKAIN</div>
+              <div class="font-script text-sand text-base -mt-0.5">Pakai Nyaman, Pilih Bermakna</div>
+            </div>
+          </div>
+          <p class="text-cream/75 text-sm leading-relaxed max-w-sm">
+            Brand fashion kasual lokal yang mengedepankan kesederhanaan, kenyamanan bahan, dan pilihan pakaian yang bermakna untuk keseharianmu.
+          </p>
+          <a href="#komunitas" class="inline-flex items-center gap-2 text-xs font-bold text-terracotta bg-cream px-3.5 py-2 rounded-full hover:bg-white transition-colors">
+            <span>Instagram @ruangkain</span>
+          </a>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="lg:col-span-3 space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-sand/80 mb-3">Jelajahi</h3>
+          <ul class="space-y-2 text-sm text-cream/80">
+            <li><a href="#beranda" class="hover:text-white transition-colors">Beranda</a></li>
+            <li><a href="#filosofi" class="hover:text-white transition-colors">Filosofi &amp; Makna</a></li>
+            <li><a href="#koleksi" class="hover:text-white transition-colors">Koleksi &amp; Mix-Match</a></li>
+            <li><a href="#panduan" class="hover:text-white transition-colors">Panduan Ukuran &amp; Perawatan</a></li>
+            <li><a href="#komunitas" class="hover:text-white transition-colors">Komunitas</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter / Updates -->
+        <div class="lg:col-span-4 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-sand/80">Cerita &amp; Rilisan Baru</h3>
+          <p class="text-xs sm:text-sm text-cream/75">
+            Dapatkan info koleksi kasual terbaru dan inspirasi <span class="italic">mix-and-match</span> langsung ke emailmu.
+          </p>
+          <form id="newsletter-form" class="flex gap-2 pt-1">
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              placeholder="emailkamu@contoh.com"
+              class="flex-1 min-w-0 rounded-full bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder:text-cream/50 focus:outline-none focus:border-terracotta"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold shrink-0 transition-colors cursor-pointer"
+            >
+              Gabung
+            </button>
+          </form>
+          <p id="newsletter-feedback" class="text-xs text-sand hidden pt-1"></p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/65">
+        <p>© <span id="current-year">2026</span> RUANGKAIN — Simple Look, Big Meaning.</p>
+        <p>Handle Sosial: <span class="text-sand font-semibold">@ruangkain</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       8. PRODUCT DETAIL MODAL
+       ===================================================================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="bg-cream rounded-3xl max-w-2xl w-full overflow-hidden border border-espresso/20 shadow-card grid grid-cols-1 md:grid-cols-12">
+      <div class="md:col-span-5 bg-sand aspect-square md:aspect-auto">
+        <img
+          id="modal-product-img"
+          src=""
+          alt=""
+          onerror="this.onerror=null;this.src='https://placehold.co/600x600/EFE2D3/4A281A?text=RUANGKAIN';"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div class="md:col-span-7 p-6 flex flex-col justify-between space-y-4">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <span id="modal-product-cat" class="text-xs font-extrabold uppercase tracking-wider text-terracotta"></span>
+            <button id="close-modal-btn" type="button" aria-label="Tutup Detail Produk" class="p-1.5 rounded-full hover:bg-sand text-navy cursor-pointer">
+              ✕
+            </button>
+          </div>
+          <h3 id="modal-product-title" class="font-serifEditorial text-navy text-2xl font-semibold mt-1"></h3>
+          <p id="modal-product-price" class="text-base font-extrabold text-terracotta mt-1"></p>
+          <p id="modal-product-desc" class="text-sm text-navy/80 mt-3 leading-relaxed"></p>
+
+          <div class="mt-4 space-y-2 text-xs text-navy/85 bg-sand/80 p-3.5 rounded-2xl border border-espresso/10">
+            <p><strong>Bahan:</strong> <span id="modal-product-fabric"></span></p>
+            <p><strong>Panduan Fit &amp; Ukuran:</strong> <span id="modal-product-fit"></span></p>
+          </div>
+
+          <div class="mt-4">
+            <label class="block text-xs font-bold text-espresso mb-1.5">Pilih Ukuran:</label>
+            <div id="modal-size-options" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <button
+          id="modal-add-to-cart"
+          type="button"
+          class="w-full py-3 px-5 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm transition-colors cursor-pointer"
+        >
+          Tambah ke Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       9. SLIDE-OVER SHOPPING CART DRAWER
+       ===================================================================== -->
+  <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-navy/55 backdrop-blur-xs">
+    <aside
+      id="cart-drawer"
+      class="fixed top-0 right-0 h-full w-full max-w-md bg-cream border-l border-espresso/15 shadow-card flex flex-col justify-between translate-x-full transition-transform duration-300"
+      aria-label="Keranjang Belanja"
+    >
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-espresso/15 flex items-center justify-between bg-sand/60">
+        <div>
+          <h2 class="font-serifEditorial text-navy text-xl font-semibold">Keranjang Belanja</h2>
+          <p class="text-xs text-espresso">RUANGKAIN • Pakai Nyaman, Pilih Bermakna</p>
+        </div>
+        <button id="close-cart-btn" type="button" aria-label="Tutup Keranjang" class="p-2 rounded-full bg-cream hover:bg-sand text-navy border border-espresso/15 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+      <!-- Drawer Footer & Checkout Simulation -->
+      <div class="p-5 border-t border-espresso/15 bg-sand/70 space-y-4">
+        <div class="flex items-center justify-between text-sm">
+          <span class="font-semibold text-navy/80">Subtotal</span>
+          <span id="cart-subtotal" class="text-lg font-extrabold text-navy">Rp 0</span>
+        </div>
+
+        <button
+          id="checkout-sim-btn"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-full bg-terracotta hover:bg-terracottaDark disabled:opacity-45 text-white font-bold text-sm transition-all cursor-pointer"
+        >
+          Lanjutkan Checkout (Simulasi) →
+        </button>
+
+        <div id="checkout-confirmation" class="hidden p-3.5 rounded-2xl bg-white border border-terracotta/30 text-xs text-navy space-y-1">
+          <p class="font-extrabold text-terracotta">Pesanan Simulasi Tercatat!</p>
+          <p>Terima kasih telah memilih pakaian yang nyaman dan bermakna bersama <strong>RUANGKAIN</strong> (@ruangkain).</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       10. TOAST NOTIFICATION
+       ===================================================================== -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-navy text-white text-xs sm:text-sm font-semibold shadow-card border border-white/15">
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- =====================================================================
+       11. JAVASCRIPT APPLICATION LOGIC
+       ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      // -------------------------------------------------------------------
+      // 1. PRODUCT CATALOG DATA
+      // -------------------------------------------------------------------
+      const PRODUCTS = [
+        {
+          id: "essential-tee-cream",
+          name: "Essential Tee Cream",
+          category: "Kaus Kasual",
+          color: "Cream",
+          price: 119000,
+          sizes: ["S", "M", "L", "XL"],
+          defaultSize: "M",
+          image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+          shortDesc: "Kaus dasar warna cream hangat dengan potongan rapi dan bordir anyaman benang di dada.",
+          fabric: "100% Cotton Combed 24s (lembut, adem, tidak menerawang).",
+          fit: "Regular fit unisex — pas untuk dipakai sendiri maupun jadi layer outer."
+        },
+        {
+          id: "terracotta-signature-tee",
+          name: "Terracotta Signature Tee",
+          category: "Kaus Kasual",
+          color: "Terracotta",
+          price: 129000,
+          sizes: ["S", "M", "L", "XL"],
+          defaultSize: "L",
+          image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
+          shortDesc: "Kaus signature bernuansa terracotta khas RUANGKAIN yang memancarkan karakter hangat dan ekspresif.",
+          fabric: "100% Cotton Combed 24s dengan pewarnaan hangat stabil.",
+          fit: "Regular relaxed fit — nyaman untuk aktivitas seharian dari kampus ke kafe."
+        },
+        {
+          id: "warm-sand-oversized-tee",
+          name: "Warm Sand Oversized Tee",
+          category: "Mix & Match",
+          color: "Warm Sand",
+          price: 135000,
+          sizes: ["S", "M", "L", "XL"],
+          defaultSize: "M",
+          image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80",
+          shortDesc: "Siluet dropped-shoulder bernuansa warm sand yang effortless dan mudah dipadukan dengan berbagai bawahan.",
+          fabric: "100% Cotton Combed 20s bertekstur halus dan jatuh natural.",
+          fit: "Oversized fit — longgar di bahu dan dada untuk gaya santai Gen Z."
+        },
+        {
+          id: "midnight-navy-tee",
+          name: "Midnight Navy Tee",
+          category: "Kaus Kasual",
+          color: "Midnight Navy",
+          price: 129000,
+          sizes: ["S", "M", "L", "XL"],
+          defaultSize: "L",
+          image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80",
+          shortDesc: "Kaus warna midnight navy yang tegas dan modern sebagai penyeimbang gaya kasualmu.",
+          fabric: "100% Cotton Combed 24s dengan rib kerah kuat anti-melar.",
+          fit: "Regular fit unisex — serbaguna untuk tampilan clean maupun kasual santai."
+        },
+        {
+          id: "everyday-canvas-tote",
+          name: "Everyday Canvas Tote",
+          category: "Tote & Aksesoris",
+          color: "Cream",
+          price: 105000,
+          sizes: ["All Size"],
+          defaultSize: "All Size",
+          image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
+          shortDesc: "Tas tote kanvas beraksen simbol anyaman RUANGKAIN untuk membawa kebutuhan kuliah dan harian.",
+          fabric: "Heavyweight Cotton Canvas tebal dengan tali bahu nyaman.",
+          fit: "38 × 42 × 10 cm — muat laptop 14 inch, buku, dan perlengkapan harian."
+        },
+        {
+          id: "relaxed-chino-outer",
+          name: "Relaxed Chino / Outer",
+          category: "Mix & Match",
+          color: "Warm Sand",
+          price: 189000,
+          sizes: ["S", "M", "L", "XL"],
+          defaultSize: "M",
+          image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+          shortDesc: "Outer kasual ringan bernuansa earth tone yang praktis dijadikan luaran saat cuaca berubah.",
+          fabric: "Cotton Twill lembut dengan sirkulasi udara baik.",
+          fit: "Relaxed outer cut — mudah dipadukan di atas kaus polos atau graphic tee."
+        }
+      ];
+
+      // -------------------------------------------------------------------
+      // 2. BRAND CHARACTER DATA (EXPRESSIVE, PRACTICAL, THOUGHTFUL)
+      // -------------------------------------------------------------------
+      const CHARACTERS = {
+        expressive: {
+          badge: "KARAKTER UTAMA • EXPRESSIVE",
+          title: "Expressive — Ruang Jujur untuk Menunjukkan Gaya & Kepribadian",
+          desc: "Pakaian menjadi kanvas personal tanpa perlu berlebihan. Lewat potongan simpel dan palet warna hangat seperti Cream, Terracotta, Sand, serta Navy, kamu bisa mengekspresikan mood dan karakter pribadimu secara natural setiap hari.",
+          example: "Contoh di keseharian: Memadukan Terracotta Signature Tee dengan celana sand longgar untuk diskusi kreatif atau nongkrong sore tanpa terasa kaku."
+        },
+        practical: {
+          badge: "KARAKTER UTAMA • PRACTICAL",
+          title: "Practical — Mudah Dipadukan untuk Ritme Aktif Sehari-hari",
+          desc: "Dirancang agar tidak membuang waktumu di depan lemari. Setiap potongan dan warna netral-hangat RUANGKAIN saling terhubung sehingga mudah di-mix-and-match untuk kuliah, kerja, hingga perjalanan singkat.",
+          example: "Contoh di keseharian: Essential Tee Cream + Everyday Canvas Tote yang langsung siap dipakai dari kelas pagi sampai kopi sore."
+        },
+        thoughtful: {
+          badge: "KARAKTER UTAMA • THOUGHTFUL",
+          title: "Thoughtful — Memilih dengan Sadar, Bukan Sekadar Tren Sesuatu",
+          desc: "RUANGKAIN mengajakmu mempertimbangkan kenyamanan bahan, fungsi nyata, serta keawetan sebelum membeli—membangun lemari pakaian yang lebih bermakna dan tahan lama.",
+          example: "Contoh di keseharian: Memilih kaus katun berkualitas dengan ukuran yang pas dan merawatnya dengan baik agar tetap nyaman dipakai bertahun-tahun."
+        }
+      };
+
+      // -------------------------------------------------------------------
+      // 3. APPLICATION STATE
+      // -------------------------------------------------------------------
+      const state = {
+        selectedCategory: "Semua",
+        selectedColor: null,
+        selectedSizes: {},
+        cart: [],
+        mixMatch: {
+          occasion: "Kuliah & Kelas Pagi",
+          top: "Essential Tee Cream",
+          bottom: "Relaxed Chino Sand + Everyday Canvas Tote"
+        },
+        modalProductId: null,
+        modalSelectedSize: null
+      };
+
+      // Initialize default size selection per product
+      PRODUCTS.forEach((p) => {
+        state.selectedSizes[p.id] = p.defaultSize;
+      });
+
+      // -------------------------------------------------------------------
+      // 4. HELPER FUNCTIONS
+      // -------------------------------------------------------------------
+      function formatRupiah(amount) {
+        return "Rp " + Number(amount || 0).toLocaleString("id-ID");
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const banner = document.getElementById("toast-banner");
+        const textEl = document.getElementById("toast-message");
+        if (!banner || !textEl) return;
+
+        textEl.textContent = message;
+        banner.classList.remove("hidden");
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.add("hidden");
+        }, 2800);
+      }
+
+      // -------------------------------------------------------------------
+      // 5. NAVBAR & MOBILE MENU
+      // -------------------------------------------------------------------
+      function initNavigation() {
+        const menuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const iconOpen = document.getElementById("menu-icon-open");
+        const iconClose = document.getElementById("menu-icon-close");
+
+        if (menuBtn && mobileMenu) {
+          menuBtn.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.contains("hidden");
+            mobileMenu.classList.toggle("hidden", !isHidden);
+            menuBtn.setAttribute("aria-expanded", String(isHidden));
+            iconOpen.classList.toggle("hidden", isHidden);
+            iconClose.classList.toggle("hidden", !isHidden);
+          });
+
+          document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+            link.addEventListener("click", () => {
+              mobileMenu.classList.add("hidden");
+              menuBtn.setAttribute("aria-expanded", "false");
+              iconOpen.classList.remove("hidden");
+              iconClose.classList.add("hidden");
+            });
+          });
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // 6. CHARACTER TABS LOGIC
+      // -------------------------------------------------------------------
+      function initCharacterTabs() {
+        const tabs = document.querySelectorAll(".char-tab");
+        const badgeEl = document.getElementById("char-badge");
+        const titleEl = document.getElementById("char-title");
+        const descEl = document.getElementById("char-desc");
+        const exampleEl = document.getElementById("char-example");
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const key = tab.getAttribute("data-char");
+            const data = CHARACTERS[key];
+            if (!data) return;
+
+            tabs.forEach((t) => {
+              const active = t === tab;
+              t.setAttribute("aria-selected", String(active));
+              if (active) {
+                t.className = "char-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-terracotta text-white shadow-xs transition-all cursor-pointer";
+              } else {
+                t.className = "char-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-sand text-navy hover:bg-sandDark border border-espresso/15 transition-all cursor-pointer";
+              }
+            });
+
+            if (badgeEl) badgeEl.textContent = data.badge;
+            if (titleEl) titleEl.textContent = data.title;
+            if (descEl) descEl.textContent = data.desc;
+            if (exampleEl) exampleEl.innerHTML = `<strong>${data.example.split(":")[0]}:</strong>${data.example.slice(data.example.indexOf(":") + 1)}`;
+          });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 7. CATALOG RENDERING, FILTERS & SIZE SELECTION
+      // -------------------------------------------------------------------
+      function renderProducts() {
+        const grid = document.getElementById("products-grid");
+        const resetBtn = document.getElementById("reset-filters-btn");
+        if (!grid) return;
+
+        const filtered = PRODUCTS.filter((product) => {
+          const matchCategory = state.selectedCategory === "Semua" || product.category === state.selectedCategory;
+          const matchColor = !state.selectedColor || product.color === state.selectedColor;
+          return matchCategory && matchColor;
+        });
+
+        if (resetBtn) {
+          resetBtn.classList.toggle("hidden", !state.selectedColor);
+          resetBtn.textContent = state.selectedColor ? `Filter warna: ${state.selectedColor} ×` : "";
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-sand rounded-3xl p-8 text-center border border-espresso/15">
+              <p class="font-bold text-navy mb-2">Belum ada produk yang cocok dengan filter ini.</p>
+              <button type="button" id="clear-all-filters" class="px-4 py-2 rounded-full bg-terracotta text-white text-xs font-bold cursor-pointer">
+                Tampilkan Semua Produk
+              </button>
+            </div>
+          `;
+          const clearBtn = document.getElementById("clear-all-filters");
+          if (clearBtn) {
+            clearBtn.addEventListener("click", () => {
+              state.selectedCategory = "Semua";
+              state.selectedColor = null;
+              syncCategoryButtons();
+              renderProducts();
+            });
+          }
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((product) => {
+            const activeSize = state.selectedSizes[product.id] || product.defaultSize;
+            const sizeButtonsHtml = product.sizes
+              .map((sz) => {
+                const isSelected = sz === activeSize;
+                return `
+                  <button
+                    type="button"
+                    data-product-id="${product.id}"
+                    data-size="${sz}"
+                    class="product-size-btn px-2.5 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                      isSelected
+                        ? "bg-navy text-white border-navy"
+                        : "bg-cream text-navy/80 border-espresso/20 hover:border-terracotta"
+                    }"
+                  >${sz}</button>
+                `;
+              })
+              .join("");
+
+            return `
+              <article class="bg-sand/85 rounded-3xl border border-espresso/15 overflow-hidden shadow-soft flex flex-col justify-between group">
+                <div>
+                  <div class="relative aspect-[4/4] bg-cream overflow-hidden">
+                    <img
+                      src="${product.image}"
+                      alt="${product.name} — ${product.color}"
+                      onerror="this.onerror=null;this.src='https://placehold.co/600x600/EFE2D3/4A281A?text=RUANGKAIN';"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-cream/95 text-espresso text-[11px] font-bold border border-espresso/10">
+                      ${product.category}
+                    </span>
+                    <button
+                      type="button"
+                      data-detail-id="${product.id}"
+                      class="open-detail-btn absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-navy text-xs font-bold shadow-xs border border-espresso/15 transition-all cursor-pointer"
+                    >
+                      Detail Bahan &amp; Ukuran
+                    </button>
+                  </div>
+
+                  <div class="p-5 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <h3 class="font-bold text-navy text-lg leading-snug">${product.name}</h3>
+                      <span class="font-extrabold text-terracotta text-sm shrink-0">${formatRupiah(product.price)}</span>
+                    </div>
+                    <p class="text-xs text-espresso font-semibold">Warna: ${product.color}</p>
+                    <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">${product.shortDesc}</p>
+
+                    <div class="pt-2">
+                      <span class="block text-[11px] font-bold uppercase tracking-wider text-espresso mb-1.5">Ukuran:</span>
+                      <div class="flex flex-wrap gap-1.5">${sizeButtonsHtml}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="px-5 pb-5 pt-2">
+                  <button
+                    type="button"
+                    data-add-id="${product.id}"
+                    class="add-to-cart-btn w-full py-3 px-4 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <span>+ Tambah ke Keranjang</span>
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        // Bind size buttons
+        grid.querySelectorAll(".product-size-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const pid = btn.getAttribute("data-product-id");
+            const sz = btn.getAttribute("data-size");
+            state.selectedSizes[pid] = sz;
+            renderProducts();
+          });
+        });
+
+        // Bind detail modal buttons
+        grid.querySelectorAll(".open-detail-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const pid = btn.getAttribute("data-detail-id");
+            openProductModal(pid);
+          });
+        });
+
+        // Bind add to cart buttons
+        grid.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const pid = btn.getAttribute("data-add-id");
+            const prod = PRODUCTS.find((item) => item.id === pid);
+            if (!prod) return;
+            const chosenSize = state.selectedSizes[pid] || prod.defaultSize;
+            addToCart({
+              id: `${prod.id}-${chosenSize}`,
+              name: prod.name,
+              size: chosenSize,
+              color: prod.color,
+              price: prod.price,
+              image: prod.image,
+              qty: 1
+            });
+          });
+        });
+      }
+
+      function syncCategoryButtons() {
+        document.querySelectorAll(".cat-btn").forEach((btn) => {
+          const cat = btn.getAttribute("data-category");
+          const active = cat === state.selectedCategory;
+          if (active) {
+            btn.className = "cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white transition-all cursor-pointer";
+          } else {
+            btn.className = "cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-sand hover:bg-sandDark text-navy border border-espresso/15 transition-all cursor-pointer";
+          }
+        });
+      }
+
+      function initFilters() {
+        document.querySelectorAll(".cat-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.selectedCategory = btn.getAttribute("data-category");
+            syncCategoryButtons();
+            renderProducts();
+          });
+        });
+
+        const resetBtn = document.getElementById("reset-filters-btn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            state.selectedColor = null;
+            renderProducts();
+          });
+        }
+
+        document.querySelectorAll(".hero-swatch").forEach((swatch) => {
+          swatch.addEventListener("click", () => {
+            state.selectedColor = swatch.getAttribute("data-filter-color");
+            state.selectedCategory = "Semua";
+            syncCategoryButtons();
+            renderProducts();
+            document.getElementById("koleksi")?.scrollIntoView({ behavior: "smooth" });
+            showToast(`Menampilkan koleksi warna ${state.selectedColor}`);
+          });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 8. PRODUCT DETAIL MODAL
+      // -------------------------------------------------------------------
+      function openProductModal(productId) {
+        const prod = PRODUCTS.find((p) => p.id === productId);
+        const modal = document.getElementById("product-modal");
+        if (!prod || !modal) return;
+
+        state.modalProductId = prod.id;
+        state.modalSelectedSize = state.selectedSizes[prod.id] || prod.defaultSize;
+
+        document.getElementById("modal-product-img").src = prod.image;
+        document.getElementById("modal-product-img").alt = prod.name;
+        document.getElementById("modal-product-cat").textContent = `${prod.category} • ${prod.color}`;
+        document.getElementById("modal-product-title").textContent = prod.name;
+        document.getElementById("modal-product-price").textContent = formatRupiah(prod.price);
+        document.getElementById("modal-product-desc").textContent = prod.shortDesc;
+        document.getElementById("modal-product-fabric").textContent = prod.fabric;
+        document.getElementById("modal-product-fit").textContent = prod.fit;
+
+        renderModalSizes(prod);
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function renderModalSizes(prod) {
+        const container = document.getElementById("modal-size-options");
+        if (!container) return;
+
+        container.innerHTML = prod.sizes
+          .map((sz) => {
+            const active = sz === state.modalSelectedSize;
+            return `
+              <button
+                type="button"
+                data-msize="${sz}"
+                class="modal-sz-btn px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
+                  active ? "bg-navy text-white border-navy" : "bg-sand text-navy border-espresso/20"
+                }"
+              >${sz}</button>
+            `;
+          })
+          .join("");
+
+        container.querySelectorAll(".modal-sz-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.modalSelectedSize = btn.getAttribute("data-msize");
+            state.selectedSizes[prod.id] = state.modalSelectedSize;
+            renderModalSizes(prod);
+            renderProducts();
+          });
+        });
+      }
+
+      function initProductModal() {
+        const modal = document.getElementById("product-modal");
+        const closeBtn = document.getElementById("close-modal-btn");
+        const addBtn = document.getElementById("modal-add-to-cart");
+
+        function closeModal() {
+          modal?.classList.add("hidden");
+          modal?.classList.remove("flex");
+        }
+
+        closeBtn?.addEventListener("click", closeModal);
+        modal?.addEventListener("click", (e) => {
+          if (e.target === modal) closeModal();
+        });
+
+        addBtn?.addEventListener("click", () => {
+          const prod = PRODUCTS.find((p) => p.id === state.modalProductId);
+          if (!prod) return;
+          const sz = state.modalSelectedSize || prod.defaultSize;
+          addToCart({
+            id: `${prod.id}-${sz}`,
+            name: prod.name,
+            size: sz,
+            color: prod.color,
+            price: prod.price,
+            image: prod.image,
+            qty: 1
+          });
+          closeModal();
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 9. INTERACTIVE MIX-AND-MATCH STUDIO
+      // -------------------------------------------------------------------
+      function updateMixMatchPreview() {
+        const { occasion, top, bottom } = state.mixMatch;
+        const badgeEl = document.getElementById("mm-occasion-badge");
+        const titleEl = document.getElementById("mm-combo-title");
+        const reasonEl = document.getElementById("mm-style-reason");
+        const priceEl = document.getElementById("mm-combo-price");
+        const imgEl = document.getElementById("mm-preview-img");
+        const topSelect = document.getElementById("mm-top-select");
+        const bottomSelect = document.getElementById("mm-bottom-select");
+
+        if (topSelect) topSelect.value = top;
+        if (bottomSelect) bottomSelect.value = bottom;
+
+        document.querySelectorAll(".mm-occasion-btn").forEach((btn) => {
+          const isSelected = btn.getAttribute("data-occasion") === occasion;
+          if (isSelected) {
+            btn.className = "mm-occasion-btn p-3.5 rounded-2xl bg-terracotta text-white text-left transition-all cursor-pointer";
+          } else {
+            btn.className = "mm-occasion-btn p-3.5 rounded-2xl bg-cream text-navy border border-espresso/15 hover:border-terracotta text-left transition-all cursor-pointer";
+          }
+        });
+
+        if (badgeEl) badgeEl.textContent = occasion;
+        if (titleEl) titleEl.textContent = `${top} + ${bottom}`;
+
+        // Match image from selected top product
+        const topProd = PRODUCTS.find((p) => p.name === top);
+        if (imgEl && topProd) {
+          imgEl.src = topProd.image;
+          imgEl.alt = `${top} untuk ${occasion}`;
+        }
+
+        // Compute bundle estimate (top + tote/bottom highlight)
+        const bundlePrice = (topProd ? topProd.price : 129000) + 105000;
+        if (priceEl) priceEl.textContent = `Estimasi Set (Atasan + Tote): ${formatRupiah(bundlePrice)}`;
+
+        const isHangout = occasion.toLowerCase().includes("hangout");
+        let reasonText = "";
+
+        if (!isHangout) {
+          reasonText = `Untuk ${occasion}, paduan ${top} dan ${bottom} menghadirkan kesan rapi, nyaman duduk berjam-jam, serta fungsional membawa buku atau laptop tanpa terlihat kaku.`;
+        } else {
+          reasonText = `Untuk ${occasion}, kombinasi ${top} dengan ${bottom} menonjolkan karakter hangat dan santai—nyaman diajak jalan sore, foto kasual, hingga ngobrol santai bersama teman.`;
+        }
+
+        if (reasonEl) reasonEl.textContent = reasonText;
+      }
+
+      function initMixMatchStudio() {
+        document.querySelectorAll(".mm-occasion-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.mixMatch.occasion = btn.getAttribute("data-occasion");
+            updateMixMatchPreview();
+          });
+        });
+
+        document.getElementById("mm-top-select")?.addEventListener("change", (e) => {
+          state.mixMatch.top = e.target.value;
+          updateMixMatchPreview();
+        });
+
+        document.getElementById("mm-bottom-select")?.addEventListener("change", (e) => {
+          state.mixMatch.bottom = e.target.value;
+          updateMixMatchPreview();
+        });
+
+        document.getElementById("preset-kuliah")?.addEventListener("click", () => {
+          state.mixMatch = {
+            occasion: "Kuliah & Kelas Pagi",
+            top: "Essential Tee Cream",
+            bottom: "Relaxed Chino Sand + Everyday Canvas Tote"
+          };
+          updateMixMatchPreview();
+          showToast("Preset Kuliah diterapkan");
+        });
+
+        document.getElementById("preset-hangout")?.addEventListener("click", () => {
+          state.mixMatch = {
+            occasion: "Hangout & Kafe Sore",
+            top: "Terracotta Signature Tee",
+            bottom: "Wide Linen Trousers Cream + Everyday Canvas Tote"
+          };
+          updateMixMatchPreview();
+          showToast("Preset Hangout diterapkan");
+        });
+
+        document.getElementById("add-mixmatch-to-cart")?.addEventListener("click", () => {
+          const topProd = PRODUCTS.find((p) => p.name === state.mixMatch.top) || PRODUCTS[0];
+          const toteProd = PRODUCTS.find((p) => p.id === "everyday-canvas-tote") || PRODUCTS[4];
+
+          addToCart({
+            id: `${topProd.id}-${topProd.defaultSize}`,
+            name: topProd.name,
+            size: topProd.defaultSize,
+            color: topProd.color,
+            price: topProd.price,
+            image: topProd.image,
+            qty: 1
+          }, true);
+
+          addToCart({
+            id: `${toteProd.id}-${toteProd.defaultSize}`,
+            name: toteProd.name,
+            size: toteProd.defaultSize,
+            color: toteProd.color,
+            price: toteProd.price,
+            image: toteProd.image,
+            qty: 1
+          }, true);
+
+          showToast(`Set "${state.mixMatch.occasion}" ditambahkan ke keranjang!`);
+          openCartDrawer();
+        });
+
+        updateMixMatchPreview();
+      }
+
+      // -------------------------------------------------------------------
+      // 10. SHOPPING CART DRAWER & CHECKOUT SIMULATION
+      // -------------------------------------------------------------------
+      function addToCart(item, silent = false) {
+        const existing = state.cart.find((c) => c.id === item.id);
+        if (existing) {
+          existing.qty += item.qty || 1;
+        } else {
+          state.cart.push({ ...item, qty: item.qty || 1 });
+        }
+
+        // Hide previous checkout confirmation if adding new items
+        document.getElementById("checkout-confirmation")?.classList.add("hidden");
+
+        renderCart();
+        if (!silent) {
+          showToast(`${item.name} (${item.size}) masuk keranjang`);
+        }
+      }
+
+      function updateCartQty(itemId, delta) {
+        const idx = state.cart.findIndex((c) => c.id === itemId);
+        if (idx === -1) return;
+
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) {
+          state.cart.splice(idx, 1);
+        }
+        renderCart();
+      }
+
+      function renderCart() {
+        const badge = document.getElementById("cart-count-badge");
+        const container = document.getElementById("cart-items-container");
+        const subtotalEl = document.getElementById("cart-subtotal");
+        const checkoutBtn = document.getElementById("checkout-sim-btn");
+
+        const totalQty = state.cart.reduce((acc, item) => acc + item.qty, 0);
+        const subtotal = state.cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+        if (badge) badge.textContent = String(totalQty);
+        if (subtotalEl) subtotalEl.textContent = formatRupiah(subtotal);
+        if (checkoutBtn) checkoutBtn.disabled = state.cart.length === 0;
+
+        if (!container) return;
+
+        if (state.cart.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-12 px-4 space-y-2">
+              <p class="font-bold text-navy text-sm">Keranjang belanjamu masih kosong</p>
+              <p class="text-xs text-navy/70">Pilih kaus kasual atau tote bag favoritmu untuk mulai menyusun gaya bermakna.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = state.cart
+          .map(
+            (item) => `
+              <div class="flex gap-3 p-3 rounded-2xl bg-sand/75 border border-espresso/15 items-center">
+                <img
+                  src="${item.image}"
+                  alt="${item.name}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/120x120/EFE2D3/4A281A?text=RK';"
+                  class="w-16 h-16 rounded-xl object-cover shrink-0 bg-cream"
+                />
+                <div class="flex-1 min-w-0">
+                  <h4 class="font-bold text-navy text-sm truncate">${item.name}</h4>
+                  <p class="text-xs text-espresso">Ukuran: <strong>${item.size}</strong> • ${item.color}</p>
+                  <p class="text-xs font-extrabold text-terracotta mt-0.5">${formatRupiah(item.price * item.qty)}</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-cart-dec="${item.id}"
+                    aria-label="Kurangi jumlah"
+                    class="w-7 h-7 rounded-full bg-cream border border-espresso/20 text-navy font-bold text-xs flex items-center justify-center hover:bg-sandDark cursor-pointer"
+                  >−</button>
+                  <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                  <button
+                    type="button"
+                    data-cart-inc="${item.id}"
+                    aria-label="Tambah jumlah"
+                    class="w-7 h-7 rounded-full bg-cream border border-espresso/20 text-navy font-bold text-xs flex items-center justify-center hover:bg-sandDark cursor-pointer"
+                  >+</button>
+                </div>
+              </div>
+            `
+          )
+          .join("");
+
+        container.querySelectorAll("[data-cart-dec]").forEach((btn) => {
+          btn.addEventListener("click", () => updateCartQty(btn.getAttribute("data-cart-dec"), -1));
+        });
+        container.querySelectorAll("[data-cart-inc]").forEach((btn) => {
+          btn.addEventListener("click", () => updateCartQty(btn.getAttribute("data-cart-inc"), 1));
+        });
+      }
+
+      function openCartDrawer() {
+        const backdrop = document.getElementById("cart-drawer-backdrop");
+        const drawer = document.getElementById("cart-drawer");
+        backdrop?.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          drawer?.classList.remove("translate-x-full");
+        });
+      }
+
+      function closeCartDrawer() {
+        const backdrop = document.getElementById("cart-drawer-backdrop");
+        const drawer = document.getElementById("cart-drawer");
+        drawer?.classList.add("translate-x-full");
+        setTimeout(() => {
+          backdrop?.classList.add("hidden");
+        }, 280);
+      }
+
+      function initCartDrawer() {
+        document.getElementById("open-cart-btn")?.addEventListener("click", openCartDrawer);
+        document.getElementById("close-cart-btn")?.addEventListener("click", closeCartDrawer);
+        document.getElementById("cart-drawer-backdrop")?.addEventListener("click", (e) => {
+          if (e.target === document.getElementById("cart-drawer-backdrop")) {
+            closeCartDrawer();
+          }
+        });
+
+        document.getElementById("checkout-sim-btn")?.addEventListener("click", () => {
+          if (state.cart.length === 0) return;
+          const conf = document.getElementById("checkout-confirmation");
+          conf?.classList.remove("hidden");
+          state.cart = [];
+          renderCart();
+          showToast("Simulasi checkout berhasil diproses!");
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 11. NEWSLETTER & FOOTER YEAR
+      // -------------------------------------------------------------------
+      function initFooter() {
+        const yearEl = document.getElementById("current-year");
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        const form = document.getElementById("newsletter-form");
+        const feedback = document.getElementById("newsletter-feedback");
+        const emailInput = document.getElementById("newsletter-email");
+
+        form?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const emailVal = emailInput?.value.trim() || "";
+          if (!emailVal) return;
+
+          if (feedback) {
+            feedback.textContent = `Siap! ${emailVal} terdaftar untuk kabar rilisan & inspirasi @ruangkain.`;
+            feedback.classList.remove("hidden");
+          }
+          if (emailInput) emailInput.value = "";
+          showToast("Terima kasih telah bergabung dengan @ruangkain!");
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 12. INITIALIZE APP
+      // -------------------------------------------------------------------
+      document.addEventListener("DOMContentLoaded", () => {
+        initNavigation();
+        initCharacterTabs();
+        initFilters();
+        renderProducts();
+        initProductModal();
+        initMixMatchStudio();
+        initCartDrawer();
+        renderCart();
+        initFooter();
+      });
+    })();
+  </script>
+</body>
+</html>
